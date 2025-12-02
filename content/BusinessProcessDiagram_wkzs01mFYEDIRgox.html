@@ -1,0 +1,731 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Business Process Diagram - Ecojabon</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		BPMN ECOJABON.SENA	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Business Process Diagram - Ecojabon		</span>
+<a onclick="javascript: showVpLink('BPMN Ecojan.SENA.vpp://diagram/wkzs01mFYEDIRgox', 'Ecojabon\nBPMN Ecojan.SENA.vpp://diagram/wkzs01mFYEDIRgox', 'Ecojabon', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|2.0|2.0|1669.0|286.0|BPPool_YCns01mFYEDIRgpM.html|BPPool_YCns01mFYEDIRgpM.html|YCns01mFYEDIRgpL" id="optionYCns01mFYEDIRgpL">Cliente de Ecojabón : Pool</option>
+<option value="shape|49.0|158.0|20.0|20.0|BPStartEvent_N_li01mFYEDIRgz1.html|BPStartEvent_N_li01mFYEDIRgz1.html|N_li01mFYEDIRgz0" id="optionN_li01mFYEDIRgz0">Unnamed Start Event : Start Event</option>
+<option value="shape|128.0|148.0|117.0|40.0|BPTask_MTVi01mFYEDIRg0B.html|BPTask_MTVi01mFYEDIRg0B.html|0TVi01mFYEDIRg0A" id="option0TVi01mFYEDIRg0A">Ingresa el cliente a Instagram : Task</option>
+<option value="shape|293.0|148.0|110.0|40.0|BPTask_eG9i01mFYEDIRg0d.html|BPTask_eG9i01mFYEDIRg0d.html|eG9i01mFYEDIRg0c" id="optioneG9i01mFYEDIRg0c">Busca Ecojabón en Instagram : Task</option>
+<option value="shape|451.0|151.0|88.0|40.0|BPTask_hqLi01mFYEDIRg1F.html|BPTask_hqLi01mFYEDIRg1F.html|hqLi01mFYEDIRg1E" id="optionhqLi01mFYEDIRg1E">Mira el catálogo : Task</option>
+<option value="shape|575.0|151.0|129.0|40.0|BPTask_Vf7i01mFYEDIRg1l.html|BPTask_Vf7i01mFYEDIRg1l.html|Vf7i01mFYEDIRg1k" id="optionVf7i01mFYEDIRg1k">Solicita informacón : Task</option>
+<option value="shape|1248.0|139.0|40.0|40.0|BPGateway_nl1601mFYEDIRhBI.html|BPGateway_nl1601mFYEDIRhBI.html|nl1601mFYEDIRhBH" id="optionnl1601mFYEDIRhBH">Unnamed Gateway : Gateway</option>
+<option value="shape|1349.0|138.0|28.0|46.0|BPIntermediateEvent_fRmx01mFYEDIRhMO.html|BPIntermediateEvent_fRmx01mFYEDIRhMO.html|PRmx01mFYEDIRhMN" id="optionPRmx01mFYEDIRhMN">Unnamed Intermediate Event : Intermediate Event</option>
+<option value="shape|1438.0|141.0|105.0|40.0|BPTask_ec9p01mFYEDIRhQT.html|BPTask_ec9p01mFYEDIRhQT.html|uc9p01mFYEDIRhQS" id="optionuc9p01mFYEDIRhQS">Recibe el producto  : Task</option>
+<option value="shape|754.0|138.0|40.0|40.0|BPGateway_kem501mFYEDIRhSm.html|BPGateway_kem501mFYEDIRhSm.html|kem501mFYEDIRhSl" id="optionkem501mFYEDIRhSl">Unnamed Gateway : Gateway</option>
+<option value="shape|855.0|148.0|44.0|23.0|BPIntermediateEvent_tfO501mFYEDIRhTM.html|BPIntermediateEvent_tfO501mFYEDIRhTM.html|NfO501mFYEDIRhTL" id="optionNfO501mFYEDIRhTL">Unnamed Intermediate Event : Intermediate Event</option>
+<option value="shape|953.0|141.0|40.0|40.0|BPGateway_bKB501mFYEDIRhT9.html|BPGateway_bKB501mFYEDIRhT9.html|bKB501mFYEDIRhT8" id="optionbKB501mFYEDIRhT8">Paga? : Gateway</option>
+<option value="shape|993.0|219.0|50.0|40.0|BPTask_gEp501mFYEDIRhUf.html|BPTask_gEp501mFYEDIRhUf.html|gEp501mFYEDIRhUe" id="optiongEp501mFYEDIRhUe">Pago : Task</option>
+<option value="shape|1095.0|219.0|118.0|40.0|BPTask_C9Z501mFYEDIRhU3.html|BPTask_C9Z501mFYEDIRhU3.html|89Z501mFYEDIRhU2" id="option89Z501mFYEDIRhU2">Confirmación de pago : Task</option>
+<option value="shape|1052.0|45.0|20.0|20.0|BPEndEvent_O7v501mFYEDIRhW3.html|BPEndEvent_O7v501mFYEDIRhW3.html|O7v501mFYEDIRhW2" id="optionO7v501mFYEDIRhW2">Unnamed End Event : End Event</option>
+<option value="shape|1604.0|151.0|20.0|20.0|BPEndEvent_YFil01mFYEDIRhbx.html|BPEndEvent_YFil01mFYEDIRhbx.html|YFil01mFYEDIRhbw" id="optionYFil01mFYEDIRhbw">Unnamed End Event : End Event</option>
+<option value="shape|2.0|331.0|1669.0|308.0|BPPool_59Ci01mFYEDIRgzg.html|BPPool_59Ci01mFYEDIRgzg.html|Z9Ci01mFYEDIRgzf" id="optionZ9Ci01mFYEDIRgzf">Empleado : Pool</option>
+<option value="shape|18.0|331.0|1653.0|158.0|BPLane_OtEG01mFYEDIRhCy.html|BPLane_OtEG01mFYEDIRhCy.html|OtEG01mFYEDIRhCx" id="optionOtEG01mFYEDIRhCx">Informaón : Lane</option>
+<option value="shape|65.0|403.0|20.0|20.0|BPStartEvent_EM7S01mFYEDIRg5M.html|BPStartEvent_EM7S01mFYEDIRg5M.html|EM7S01mFYEDIRg5L" id="optionEM7S01mFYEDIRg5L">Unnamed Start Event : Start Event</option>
+<option value="shape|165.0|392.0|165.0|40.0|BPTask_WZ_601mFYEDIRhAi.html|BPTask_WZ_601mFYEDIRhAi.html|WZ.601mFYEDIRhAh" id="optionWZ.601mFYEDIRhAh">Se le brinda la información y medios de pagos : Task</option>
+<option value="shape|437.0|390.0|40.0|40.0|BPGateway_rCt501mFYEDIRhVo.html|BPGateway_rCt501mFYEDIRhVo.html|rCt501mFYEDIRhVn" id="optionrCt501mFYEDIRhVn">Unnamed Gateway : Gateway</option>
+<option value="shape|522.0|398.0|39.0|25.0|BPIntermediateEvent_qQ9501mFYEDIRhWG.html|BPIntermediateEvent_qQ9501mFYEDIRhWG.html|qQ9501mFYEDIRhWF" id="optionqQ9501mFYEDIRhWF">Unnamed Intermediate Event : Intermediate Event</option>
+<option value="shape|18.0|489.0|1653.0|150.0|BPLane_VekG01mFYEDIRhC6.html|BPLane_VekG01mFYEDIRhC6.html|VekG01mFYEDIRhC5" id="optionVekG01mFYEDIRhC5">Pago  : Lane</option>
+<option value="shape|575.0|552.0|108.0|40.0|BPTask_ZI1G01mFYEDIRhEq.html|BPTask_ZI1G01mFYEDIRhEq.html|ZI1G01mFYEDIRhEp" id="optionZI1G01mFYEDIRhEp">Se confirma el pago : Task</option>
+<option value="shape|816.0|552.0|129.0|40.0|BPTask_XLAR01mFYEDIRhKV.html|BPTask_XLAR01mFYEDIRhKV.html|XLAR01mFYEDIRhKU" id="optionXLAR01mFYEDIRhKU">Se realiza el envió del producto   : Task</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/Ecojabon.png" usemap="#diagram_map" class="Image" width="1675" height="643"/>
+					<map name="diagram_map">
+<area imageId="diagram" coords="69.0, 161.0, 69.0, 175.0, 128.0, 175.0, 128.0, 161.0" coords2="69.0, 161.0, 69.0, 175.0, 128.0, 175.0, 128.0, 161.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_XTVi01mFYEDIRg0H_default" href="BPSequenceFlow_jTVi01mFYEDIRg0G.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="245.0, 161.0, 245.0, 175.0, 293.0, 175.0, 293.0, 161.0" coords2="245.0, 161.0, 245.0, 175.0, 293.0, 175.0, 293.0, 161.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_8m9i01mFYEDIRg0l_default" href="BPSequenceFlow_Ym9i01mFYEDIRg0k.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="403.0, 164.0, 403.0, 178.0, 451.0, 178.0, 451.0, 164.0" coords2="403.0, 164.0, 403.0, 178.0, 451.0, 178.0, 451.0, 164.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_iaLi01mFYEDIRg1N_default" href="BPSequenceFlow_EaLi01mFYEDIRg1M.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="539.0, 164.0, 539.0, 178.0, 575.0, 178.0, 575.0, 164.0" coords2="539.0, 164.0, 539.0, 178.0, 575.0, 178.0, 575.0, 164.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_e_7i01mFYEDIRg1t_default" href="BPSequenceFlow_K_7i01mFYEDIRg1s.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="632.0, 191.0, 632.0, 232.0, 82.0, 232.0, 82.0, 229.0, 68.0, 229.0, 68.0, 232.0, 65.0, 232.0, 65.0, 246.0, 68.0, 246.0, 68.0, 403.0, 82.0, 403.0, 82.0, 246.0, 632.0, 246.0, 632.0, 249.0, 646.0, 249.0, 646.0, 246.0, 649.0, 246.0, 649.0, 232.0, 646.0, 232.0, 646.0, 191.0" coords2="632.0, 191.0, 632.0, 232.0, 82.0, 232.0, 82.0, 229.0, 68.0, 229.0, 68.0, 232.0, 65.0, 232.0, 65.0, 246.0, 68.0, 246.0, 68.0, 403.0, 82.0, 403.0, 82.0, 246.0, 632.0, 246.0, 632.0, 249.0, 646.0, 249.0, 646.0, 246.0, 649.0, 246.0, 649.0, 232.0, 646.0, 232.0, 646.0, 191.0" shape="poly" alt=":Message Flow" id="areadiagram_map_vBrK01mFYEDIRg9R_default" href="BPMessageFlow_HBrK01mFYEDIRg9Q.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="85.0, 406.0, 85.0, 420.0, 165.0, 420.0, 165.0, 406.0" coords2="85.0, 406.0, 85.0, 420.0, 165.0, 420.0, 165.0, 406.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_05.601mFYEDIRhAo_default" href="BPSequenceFlow_g5_601mFYEDIRhAn.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="683.0, 565.0, 683.0, 579.0, 816.0, 579.0, 816.0, 565.0" coords2="683.0, 565.0, 683.0, 579.0, 816.0, 579.0, 816.0, 565.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_lrAR01mFYEDIRhKd_default" href="BPSequenceFlow__rAR01mFYEDIRhKc.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1288.0, 152.0, 1288.0, 166.0, 1349.0, 166.0, 1349.0, 152.0" coords2="1288.0, 152.0, 1288.0, 166.0, 1349.0, 166.0, 1349.0, 152.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_Vxmx01mFYEDIRhMV_default" href="BPSequenceFlow_Rxmx01mFYEDIRhMU.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1356.0, 184.0, 1356.0, 416.0, 887.0, 416.0, 887.0, 413.0, 873.0, 413.0, 873.0, 416.0, 870.0, 416.0, 870.0, 430.0, 873.0, 430.0, 873.0, 552.0, 887.0, 552.0, 887.0, 430.0, 1356.0, 430.0, 1356.0, 433.0, 1370.0, 433.0, 1370.0, 430.0, 1373.0, 430.0, 1373.0, 416.0, 1370.0, 416.0, 1370.0, 184.0" coords2="1356.0, 184.0, 1356.0, 416.0, 887.0, 416.0, 887.0, 413.0, 873.0, 413.0, 873.0, 416.0, 870.0, 416.0, 870.0, 430.0, 873.0, 430.0, 873.0, 552.0, 887.0, 552.0, 887.0, 430.0, 1356.0, 430.0, 1356.0, 433.0, 1370.0, 433.0, 1370.0, 430.0, 1373.0, 430.0, 1373.0, 416.0, 1370.0, 416.0, 1370.0, 184.0" shape="poly" alt="Mensaje del envió del producto:Message Flow" id="areadiagram_map_CZvx01mFYEDIRhND_default" href="BPMessageFlow_0Zvx01mFYEDIRhNC.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1377.0, 153.0, 1377.0, 167.0, 1438.0, 167.0, 1438.0, 153.0" coords2="1377.0, 153.0, 1377.0, 167.0, 1438.0, 167.0, 1438.0, 153.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_M89p01mFYEDIRhQZ_default" href="BPSequenceFlow_Q89p01mFYEDIRhQY.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="704.0, 153.0, 704.0, 167.0, 754.0, 167.0, 754.0, 153.0" coords2="704.0, 153.0, 704.0, 167.0, 754.0, 167.0, 754.0, 153.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_B3W501mFYEDIRhS4_default" href="BPSequenceFlow_23W501mFYEDIRhS3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="794.0, 152.0, 794.0, 166.0, 855.0, 166.0, 855.0, 152.0" coords2="794.0, 152.0, 794.0, 166.0, 855.0, 166.0, 855.0, 152.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_G_O501mFYEDIRhTT_default" href="BPSequenceFlow_c_O501mFYEDIRhTS.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="869.0, 171.0, 869.0, 303.0, 254.0, 303.0, 254.0, 300.0, 240.0, 300.0, 240.0, 303.0, 237.0, 303.0, 237.0, 317.0, 240.0, 317.0, 240.0, 392.0, 254.0, 392.0, 254.0, 317.0, 869.0, 317.0, 869.0, 320.0, 883.0, 320.0, 883.0, 317.0, 886.0, 317.0, 886.0, 303.0, 883.0, 303.0, 883.0, 171.0" coords2="869.0, 171.0, 869.0, 303.0, 254.0, 303.0, 254.0, 300.0, 240.0, 300.0, 240.0, 303.0, 237.0, 303.0, 237.0, 317.0, 240.0, 317.0, 240.0, 392.0, 254.0, 392.0, 254.0, 317.0, 869.0, 317.0, 869.0, 320.0, 883.0, 320.0, 883.0, 317.0, 886.0, 317.0, 886.0, 303.0, 883.0, 303.0, 883.0, 171.0" shape="poly" alt=":Message Flow" id="areadiagram_map_Xse501mFYEDIRhTp_default" href="BPMessageFlow_bse501mFYEDIRhTo.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="899.0, 151.0, 899.0, 165.0, 953.0, 165.0, 953.0, 151.0" coords2="899.0, 151.0, 899.0, 165.0, 953.0, 165.0, 953.0, 151.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_xqB501mFYEDIRhUF_default" href="BPSequenceFlow_WqB501mFYEDIRhUE.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="966.0, 181.0, 966.0, 232.0, 963.0, 232.0, 963.0, 246.0, 966.0, 246.0, 966.0, 249.0, 980.0, 249.0, 980.0, 246.0, 993.0, 246.0, 993.0, 232.0, 980.0, 232.0, 980.0, 181.0" coords2="966.0, 181.0, 966.0, 232.0, 963.0, 232.0, 963.0, 246.0, 966.0, 246.0, 966.0, 249.0, 980.0, 249.0, 980.0, 246.0, 993.0, 246.0, 993.0, 232.0, 980.0, 232.0, 980.0, 181.0" shape="poly" alt="Si:Sequence Flow" id="areadiagram_map_TEp501mFYEDIRhUn_default" href="BPSequenceFlow_lEp501mFYEDIRhUm.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1043.0, 232.0, 1043.0, 246.0, 1095.0, 246.0, 1095.0, 232.0" coords2="1043.0, 232.0, 1043.0, 246.0, 1095.0, 246.0, 1095.0, 232.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_wDZ501mFYEDIRhU__default" href="BPSequenceFlow_H9Z501mFYEDIRhU_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="330.0, 403.0, 330.0, 417.0, 437.0, 417.0, 437.0, 403.0" coords2="330.0, 403.0, 330.0, 417.0, 437.0, 417.0, 437.0, 403.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_Zit501mFYEDIRhVw_default" href="BPSequenceFlow_Oit501mFYEDIRhVv.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="477.0, 403.0, 477.0, 417.0, 522.0, 417.0, 522.0, 403.0" coords2="477.0, 403.0, 477.0, 417.0, 522.0, 417.0, 522.0, 403.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_Aw9501mFYEDIRhWN_default" href="BPSequenceFlow_bQ9501mFYEDIRhWM.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="966.0, 45.0, 966.0, 48.0, 963.0, 48.0, 963.0, 62.0, 966.0, 62.0, 966.0, 141.0, 980.0, 141.0, 980.0, 62.0, 1052.0, 62.0, 1052.0, 48.0, 980.0, 48.0, 980.0, 45.0" coords2="966.0, 45.0, 966.0, 48.0, 963.0, 48.0, 963.0, 62.0, 966.0, 62.0, 966.0, 141.0, 980.0, 141.0, 980.0, 62.0, 1052.0, 62.0, 1052.0, 48.0, 980.0, 48.0, 980.0, 45.0" shape="poly" alt="No:Sequence Flow" id="areadiagram_map_UHv501mFYEDIRhW__default" href="BPSequenceFlow_AHv501mFYEDIRhW_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1147.0, 259.0, 1147.0, 353.0, 548.0, 353.0, 548.0, 350.0, 534.0, 350.0, 534.0, 353.0, 531.0, 353.0, 531.0, 367.0, 534.0, 367.0, 534.0, 398.0, 548.0, 398.0, 548.0, 367.0, 1147.0, 367.0, 1147.0, 370.0, 1161.0, 370.0, 1161.0, 367.0, 1164.0, 367.0, 1164.0, 353.0, 1161.0, 353.0, 1161.0, 259.0" coords2="1147.0, 259.0, 1147.0, 353.0, 548.0, 353.0, 548.0, 350.0, 534.0, 350.0, 534.0, 353.0, 531.0, 353.0, 531.0, 367.0, 534.0, 367.0, 534.0, 398.0, 548.0, 398.0, 548.0, 367.0, 1147.0, 367.0, 1147.0, 370.0, 1161.0, 370.0, 1161.0, 367.0, 1164.0, 367.0, 1164.0, 353.0, 1161.0, 353.0, 1161.0, 259.0" shape="poly" alt=":Message Flow" id="areadiagram_map_qDAF01mFYEDIRhXV_default" href="BPMessageFlow_iDAF01mFYEDIRhXU.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="534.0, 423.0, 534.0, 565.0, 531.0, 565.0, 531.0, 579.0, 534.0, 579.0, 534.0, 582.0, 548.0, 582.0, 548.0, 579.0, 575.0, 579.0, 575.0, 565.0, 548.0, 565.0, 548.0, 423.0" coords2="534.0, 423.0, 534.0, 565.0, 531.0, 565.0, 531.0, 579.0, 534.0, 579.0, 534.0, 582.0, 548.0, 582.0, 548.0, 579.0, 575.0, 579.0, 575.0, 565.0, 548.0, 565.0, 548.0, 423.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_ccQF01mFYEDIRhXt_default" href="BPSequenceFlow_UcQF01mFYEDIRhXs.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1147.0, 151.0, 1147.0, 154.0, 1144.0, 154.0, 1144.0, 168.0, 1147.0, 168.0, 1147.0, 219.0, 1161.0, 219.0, 1161.0, 168.0, 1248.0, 168.0, 1248.0, 154.0, 1161.0, 154.0, 1161.0, 151.0" coords2="1147.0, 151.0, 1147.0, 154.0, 1144.0, 154.0, 1144.0, 168.0, 1147.0, 168.0, 1147.0, 219.0, 1161.0, 219.0, 1161.0, 168.0, 1248.0, 168.0, 1248.0, 154.0, 1161.0, 154.0, 1161.0, 151.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_TljF01mFYEDIRhZk_default" href="BPSequenceFlow_dljF01mFYEDIRhZj.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1543.0, 154.0, 1543.0, 168.0, 1604.0, 168.0, 1604.0, 154.0" coords2="1543.0, 154.0, 1543.0, 168.0, 1604.0, 168.0, 1604.0, 154.0" shape="poly" alt=":Sequence Flow" id="areadiagram_map_rFil01mFYEDIRhb3_default" href="BPSequenceFlow_1Fil01mFYEDIRhb2.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1604, 151, 1624, 171" coords2="1604, 151, 1624, 171" shape="rect" alt=":End Event" id="areadiagram_map_YFil01mFYEDIRhbw_default" href="BPEndEvent_YFil01mFYEDIRhbx.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1052, 45, 1072, 65" coords2="1052, 45, 1072, 65" shape="rect" alt=":End Event" id="areadiagram_map_O7v501mFYEDIRhW2_default" href="BPEndEvent_O7v501mFYEDIRhW3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="522, 398, 561, 423" coords2="522, 398, 561, 423" shape="rect" alt=":Intermediate Event" id="areadiagram_map_qQ9501mFYEDIRhWF_default" href="BPIntermediateEvent_qQ9501mFYEDIRhWG.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="437, 390, 477, 430" coords2="437, 390, 477, 430" shape="rect" alt=":Gateway" id="areadiagram_map_rCt501mFYEDIRhVn_default" href="BPGateway_rCt501mFYEDIRhVo.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1095, 219, 1213, 259" coords2="1095, 219, 1213, 259" shape="rect" alt="Confirmación de pago:Task" id="areadiagram_map_89Z501mFYEDIRhU2_default" href="BPTask_C9Z501mFYEDIRhU3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="993, 219, 1043, 259" coords2="993, 219, 1043, 259" shape="rect" alt="Pago:Task" id="areadiagram_map_gEp501mFYEDIRhUe_default" href="BPTask_gEp501mFYEDIRhUf.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="953, 141, 993, 181" coords2="953, 141, 993, 181" shape="rect" alt="Paga?:Gateway" id="areadiagram_map_bKB501mFYEDIRhT8_default" href="BPGateway_bKB501mFYEDIRhT9.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="855, 148, 899, 171" coords2="855, 148, 899, 171" shape="rect" alt=":Intermediate Event" id="areadiagram_map_NfO501mFYEDIRhTL_default" href="BPIntermediateEvent_tfO501mFYEDIRhTM.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="754, 138, 794, 178" coords2="754, 138, 794, 178" shape="rect" alt=":Gateway" id="areadiagram_map_kem501mFYEDIRhSl_default" href="BPGateway_kem501mFYEDIRhSm.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1438, 141, 1543, 181" coords2="1438, 141, 1543, 181" shape="rect" alt="Recibe el producto :Task" id="areadiagram_map_uc9p01mFYEDIRhQS_default" href="BPTask_ec9p01mFYEDIRhQT.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1349, 138, 1377, 184" coords2="1349, 138, 1377, 184" shape="rect" alt=":Intermediate Event" id="areadiagram_map_PRmx01mFYEDIRhMN_default" href="BPIntermediateEvent_fRmx01mFYEDIRhMO.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="816, 552, 945, 592" coords2="816, 552, 945, 592" shape="rect" alt="Se realiza el envió del producto  :Task" id="areadiagram_map_XLAR01mFYEDIRhKU_default" href="BPTask_XLAR01mFYEDIRhKV.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="575, 552, 683, 592" coords2="575, 552, 683, 592" shape="rect" alt="Se confirma el pago:Task" id="areadiagram_map_ZI1G01mFYEDIRhEp_default" href="BPTask_ZI1G01mFYEDIRhEq.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="18, 489, 1671, 639" coords2="18, 489, 1671, 639" shape="rect" alt="Pago :Lane" id="areadiagram_map_VekG01mFYEDIRhC5_default" href="BPLane_VekG01mFYEDIRhC6.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1248, 139, 1288, 179" coords2="1248, 139, 1288, 179" shape="rect" alt=":Gateway" id="areadiagram_map_nl1601mFYEDIRhBH_default" href="BPGateway_nl1601mFYEDIRhBI.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="165, 392, 330, 432" coords2="165, 392, 330, 432" shape="rect" alt="Se le brinda la información y medios de pagos:Task" id="areadiagram_map_WZ.601mFYEDIRhAh_default" href="BPTask_WZ_601mFYEDIRhAi.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="65, 403, 85, 423" coords2="65, 403, 85, 423" shape="rect" alt=":Start Event" id="areadiagram_map_EM7S01mFYEDIRg5L_default" href="BPStartEvent_EM7S01mFYEDIRg5M.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="575, 151, 704, 191" coords2="575, 151, 704, 191" shape="rect" alt="Solicita informacón:Task" id="areadiagram_map_Vf7i01mFYEDIRg1k_default" href="BPTask_Vf7i01mFYEDIRg1l.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="451, 151, 539, 191" coords2="451, 151, 539, 191" shape="rect" alt="Mira el catálogo:Task" id="areadiagram_map_hqLi01mFYEDIRg1E_default" href="BPTask_hqLi01mFYEDIRg1F.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="18, 331, 1671, 489" coords2="18, 331, 1671, 489" shape="rect" alt="Informaón:Lane" id="areadiagram_map_OtEG01mFYEDIRhCx_default" href="BPLane_OtEG01mFYEDIRhCy.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="293, 148, 403, 188" coords2="293, 148, 403, 188" shape="rect" alt="Busca Ecojabón en Instagram:Task" id="areadiagram_map_eG9i01mFYEDIRg0c_default" href="BPTask_eG9i01mFYEDIRg0d.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="128, 148, 245, 188" coords2="128, 148, 245, 188" shape="rect" alt="Ingresa el cliente a Instagram:Task" id="areadiagram_map_0TVi01mFYEDIRg0A_default" href="BPTask_MTVi01mFYEDIRg0B.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="49, 158, 69, 178" coords2="49, 158, 69, 178" shape="rect" alt=":Start Event" id="areadiagram_map_N_li01mFYEDIRgz0_default" href="BPStartEvent_N_li01mFYEDIRgz1.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 331, 1671, 639" coords2="2, 331, 1671, 639" shape="rect" alt="Empleado:Pool" id="areadiagram_map_Z9Ci01mFYEDIRgzf_default" href="BPPool_59Ci01mFYEDIRgzg.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 2, 1671, 288" coords2="2, 2, 1671, 288" shape="rect" alt="Cliente de Ecojabón:Pool" id="areadiagram_map_YCns01mFYEDIRgpL_default" href="BPPool_YCns01mFYEDIRgpM.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="6" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="6" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">ID</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Name</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="6" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/SwimlanePool.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/SwimlanePool.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPPool_YCns01mFYEDIRgpM.html" class="ItemLink">Cliente de Ecojabón : Pool</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP03</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsStart.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsStart.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPStartEvent_N_li01mFYEDIRgz1.html" class="ItemLink">N/A : Start Event</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP04</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_MTVi01mFYEDIRg0B.html" class="ItemLink">Ingresa el cliente a Instagram : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP06</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_eG9i01mFYEDIRg0d.html" class="ItemLink">Busca Ecojabón en Instagram : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP08</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_hqLi01mFYEDIRg1F.html" class="ItemLink">Mira el catálogo : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP10</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_Vf7i01mFYEDIRg1l.html" class="ItemLink">Solicita informacón : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP19</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/GatewayExDescMergeDataBased.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/GatewayExDescMergeDataBased.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPGateway_nl1601mFYEDIRhBI.html" class="ItemLink">N/A : Event-Based Exclusive Decision/Merge (XOR)</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP25</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsIntermediate.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsIntermediate.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPIntermediateEvent_fRmx01mFYEDIRhMO.html" class="ItemLink">N/A : Message Trigger</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP27</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_ec9p01mFYEDIRhQT.html" class="ItemLink">Recibe el producto  : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP30</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/GatewayExDescMergeDataBased.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/GatewayExDescMergeDataBased.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPGateway_kem501mFYEDIRhSm.html" class="ItemLink">N/A : Event-Based Exclusive Decision/Merge (XOR)</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP32</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsIntermediate.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsIntermediate.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPIntermediateEvent_tfO501mFYEDIRhTM.html" class="ItemLink">N/A : Message Trigger</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP34</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/GatewayExDescMergeDataBased.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/GatewayExDescMergeDataBased.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPGateway_bKB501mFYEDIRhT9.html" class="ItemLink">Paga? : Data-Based Exclusive Decision/Merge (XOR)</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP36</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_gEp501mFYEDIRhUf.html" class="ItemLink">Pago : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP38</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_C9Z501mFYEDIRhU3.html" class="ItemLink">Confirmación de pago : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP40</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsEnd.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsEnd.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPEndEvent_O7v501mFYEDIRhW3.html" class="ItemLink">N/A : Terminate Result</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP30.BP44</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsEnd.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsEnd.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPEndEvent_YFil01mFYEDIRhbx.html" class="ItemLink">N/A : End Event</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/SwimlanePool.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/SwimlanePool.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPPool_59Ci01mFYEDIRgzg.html" class="ItemLink">Empleado : Pool</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP04</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/SwimlaneLane.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/SwimlaneLane.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPLane_OtEG01mFYEDIRhCy.html" class="ItemLink">Informaón : Lane</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP04.BP01</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsStart.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsStart.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPStartEvent_EM7S01mFYEDIRg5M.html" class="ItemLink">N/A : Message Trigger</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP04.BP02</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_WZ_601mFYEDIRhAi.html" class="ItemLink">Se le brinda la información y medios de pagos : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP04.BP13</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/GatewayExDescMergeDataBased.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/GatewayExDescMergeDataBased.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPGateway_rCt501mFYEDIRhVo.html" class="ItemLink">N/A : Event-Based Exclusive Decision/Merge (XOR)</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP04.BP15</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/EventsIntermediate.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/EventsIntermediate.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPIntermediateEvent_qQ9501mFYEDIRhWG.html" class="ItemLink">N/A : Message Trigger</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP05</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/SwimlaneLane.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/SwimlaneLane.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPLane_VekG01mFYEDIRhC6.html" class="ItemLink">Pago  : Lane</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP05.BP04</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_ZI1G01mFYEDIRhEq.html" class="ItemLink">Se confirma el pago : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+<span class="TableContent">BP31.BP05.BP05</span>			</td>
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivitiesTask.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivitiesTask.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="BPTask_XLAR01mFYEDIRhKV.html" class="ItemLink">Se realiza el envió del producto   : Task</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		BPMN ECOJABON.SENA	</div>
+</body>
+</html>
